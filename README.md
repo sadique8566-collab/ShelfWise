@@ -25,6 +25,13 @@ ShelfWise is a Library Management Database project developed using SQLite. It he
 - LIKE
 - LIMIT
 - Foreign Keys
+- NOT NULL
+- UNIQUE
+- CHECK
+- INNER JOIN
+- LEFT JOIN
+- HAVING
+- COUNT()
 
 ## Tools Used
 - DB Browser for SQLite
