@@ -1,26 +1,51 @@
-INSERT INTO books VALUES
-(1, 'The Alchemist', 'Paulo Coelho', 'Fiction', 1988),
-(2, 'Atomic Habits', 'James Clear', 'Self Help', 2018),
-(3, 'Clean Code', 'Robert Martin', 'Programming', 2008),
-(4, 'Python Crash Course', 'Eric Matthes', 'Programming', 2019),
-(5, 'The Hobbit', 'J.R.R. Tolkien', 'Fantasy', 1937),
-(6, 'Rich Dad Poor Dad', 'Robert Kiyosaki', 'Finance', 1997),
-(7, 'The Psychology of Money', 'Morgan Housel', 'Finance', 2020),
-(8, 'Wings of Fire', 'A.P.J. Abdul Kalam', 'Biography', 1999),
-(9, 'Ikigai', 'Hector Garcia', 'Self Help', 2016),
-(10, 'Harry Potter', 'J.K. Rowling', 'Fantasy', 1997),
-(11, 'Deep Work', 'Cal Newport', 'Productivity', 2016),
-(12, 'Introduction to SQL', 'John Smith', 'Programming', 2021),
-(13, 'The Great Gatsby', 'F. Scott Fitzgerald', 'Fiction', 1925),
-(14, 'Think and Grow Rich', 'Napoleon Hill', 'Self Help', 1937),
-(15, 'Database Systems', 'Thomas Connolly', 'Programming', 2022),
-(16, 'The Power of Now', 'Eckhart Tolle', 'Self Help', 1997),
-(17, 'Java Programming', 'Herbert Schildt', 'Programming', 2023),
-(18, 'The Jungle Book', 'Rudyard Kipling', 'Fiction', 1894),
-(19, 'Start With Why', 'Simon Sinek', 'Business', 2009),
-(20, 'Digital Fortress', 'Dan Brown', 'Thriller', 1998);
+-- STEP 1: Insert authors
+INSERT INTO authors (author_id, author_name) VALUES
+(1, 'Paulo Coelho'),
+(2, 'James Clear'),
+(3, 'Robert Martin'),
+(4, 'Eric Matthes'),
+(5, 'J.R.R. Tolkien'),
+(6, 'Robert Kiyosaki'),
+(7, 'Morgan Housel'),
+(8, 'A.P.J. Abdul Kalam'),
+(9, 'Hector Garcia'),
+(10, 'J.K. Rowling'),
+(11, 'Cal Newport'),
+(12, 'John Smith'),
+(13, 'F. Scott Fitzgerald'),
+(14, 'Napoleon Hill'),
+(15, 'Thomas Connolly'),
+(16, 'Eckhart Tolle'),
+(17, 'Herbert Schildt'),
+(18, 'Rudyard Kipling'),
+(19, 'Simon Sinek'),
+(20, 'Dan Brown');
 
-INSERT INTO members VALUES
+-- STEP 2: Insert books
+INSERT INTO books (book_id, title, category, published_year, author_id) VALUES
+(1, 'The Alchemist', 'Fiction', 1988, 1),
+(2, 'Atomic Habits', 'Self Help', 2018, 2),
+(3, 'Clean Code', 'Programming', 2008, 3),
+(4, 'Python Crash Course', 'Programming', 2019, 4),
+(5, 'The Hobbit', 'Fantasy', 1937, 5),
+(6, 'Rich Dad Poor Dad', 'Finance', 1997, 6),
+(7, 'The Psychology of Money', 'Finance', 2020, 7),
+(8, 'Wings of Fire', 'Biography', 1999, 8),
+(9, 'Ikigai', 'Self Help', 2016, 9),
+(10, 'Harry Potter', 'Fantasy', 1997, 10),
+(11, 'Deep Work', 'Productivity', 2016, 11),
+(12, 'Introduction to SQL', 'Programming', 2021, 12),
+(13, 'The Great Gatsby', 'Fiction', 1925, 13),
+(14, 'Think and Grow Rich', 'Self Help', 1937, 14),
+(15, 'Database Systems', 'Programming', 2022, 15),
+(16, 'The Power of Now', 'Self Help', 1997, 16),
+(17, 'Java Programming', 'Programming', 2023, 17),
+(18, 'The Jungle Book', 'Fiction', 1894, 18),
+(19, 'Start With Why', 'Business', 2009, 19),
+(20, 'Digital Fortress', 'Thriller', 1998, 20);
+
+-- STEP 3: Insert members
+INSERT INTO members (member_id, name, email, phone) VALUES
 (1, 'Ali Khan', 'ali@gmail.com', '9876543210'),
 (2, 'Ahmed Rahman', 'ahmed@gmail.com', '9876543211'),
 (3, 'John David', 'john@gmail.com', '9876543212'),
@@ -32,7 +57,8 @@ INSERT INTO members VALUES
 (9, 'Rahul Kumar', 'rahul@gmail.com', '9876543218'),
 (10, 'Aisha Begum', 'aisha@gmail.com', '9876543219');
 
-INSERT INTO loans VALUES
+-- STEP 4: Insert loans
+INSERT INTO loans (loan_id, book_id, member_id, loan_date, return_date, status) VALUES
 (1, 1, 1, '2026-11-01', '2026-11-10', 'Returned'),
 (2, 2, 2, '2026-11-02', NULL, 'Borrowed'),
 (3, 3, 3, '2026-11-03', '2026-11-12', 'Returned'),
