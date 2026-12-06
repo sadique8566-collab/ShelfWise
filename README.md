@@ -12,7 +12,7 @@ ShelfWise is a Library Management Database project developed using SQLite. It he
 ## Sample Data
 - 20 Books
 - 10 Members
-- 25 Loan Records
+- 200 Loan Records
 - 20 Authors
 
 ## SQL Concepts Used
@@ -32,6 +32,11 @@ ShelfWise is a Library Management Database project developed using SQLite. It he
 - LEFT JOIN
 - HAVING
 - COUNT()
+- Subqueries
+- Common Table Expressions (CTEs)
+- Views
+- Indexes
+- EXPLAIN QUERY PLAN
 
 ## Tools Used
 - DB Browser for SQLite
@@ -45,6 +50,7 @@ ShelfWise is a Library Management Database project developed using SQLite. It he
 - queries_week1.sql
 - README.md
 - queries_week2.sql
+- queries_week3.sql
 
 ## Author
 S. Sadique
@@ -72,3 +78,58 @@ This reduces repeated data and improves database organisation.
 - seed.sql
 - queries_week2.sql
 - README.md
+## Week 3 – Subqueries, Views and Indexes
+
+### Data Update
+- Total books: 20
+- Total members: 10
+- Total loans: 200
+
+### Subqueries
+Created three subqueries:
+1. Members with more loans than average.
+2. Members who never borrowed books.
+3. Books borrowed more than average.
+
+### Common Table Expression (CTE)
+Rewrote the average-loans query using `WITH` and CTEs.
+
+CTEs make complex SQL queries easier to read by dividing them into smaller steps.
+
+### Views
+Created two views:
+- `overdue_loans` – Displays loans that are more than 14 days overdue and not returned.
+- `member_activity` – Displays each member's total, active and returned loans.
+
+### Indexing and Query Performance
+
+Before creating an index:
+- Query plan: SCAN loans.
+
+After creating an index:
+- Query plan: SEARCH loans USING INDEX idx_loans_member_id.
+
+The index helps SQLite search for loans by member ID more efficiently.
+
+### When an Index Is Not Useful
+Indexes may not be useful for very small tables or columns that are rarely searched. They also require extra storage and can slow down INSERT, UPDATE and DELETE operations.
+
+### What I learned in Week 3
+- Used subqueries to solve advanced SQL problems.
+- Rewrote a subquery using a Common Table Expression (CTE).
+- Created and queried two views.
+- Increased the database to 200 loan records.
+- Created an index on the member_id column.
+- Used EXPLAIN QUERY PLAN to understand query performance.
+- Compared SCAN and SEARCH operations.
+
+### Performance Comparison
+Before indexing, SQLite used SCAN loans.
+
+After indexing, SQLite used SEARCH loans USING INDEX idx_loans_member_id.
+
+This showed how an index can improve data retrieval.
+
+### Week 3 Project Files
+- queries_week3.sql
+- Updated README.md
